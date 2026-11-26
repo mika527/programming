@@ -33,7 +33,13 @@
 // ---------------------------------------------------------
 function trouverCode(essayer) {
   // 🎯 Ton code ici
-
+  for (let code = 0; code <= 999; code++) {
+  let resultat = false;
+  resultat = essayer (code);
+  if (resultat === true){
+    return code;
+  }
+   }
 }
 
 
@@ -45,10 +51,22 @@ function trouverCode(essayer) {
 // ---------------------------------------------------------
 function trouverCodeMalin(indice) {
   // 🎯 Ton code ici
+  
+  let min = 0;
+  let max = 999;
+  while (true){
+  const code = Math.floor((min + max ) / 2);
+  const resultat = indice(code);
+  if (resultat === "ok"){
+    return code;
+  }
+  if (resultat === "plus"){
+    min = code+1;
+  }
 
+  else max = code -1;
+  }
 }
-
-
 // ---------------------------------------------------------
 // JOUR 3 : 🔐 Ta propre machine César
 // Les messages sont en minuscules.
@@ -60,9 +78,12 @@ const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 // decalerLettre("a", 3) doit renvoyer "d"
 function decalerLettre(lettre, decalage) {
   // 🎯 Ton code ici
-
+let resultat = " ";
+ALPHABET.indexOf(lettre)
+for (const lettre of texte){
+resultat = (position + decalage + 26)%26
 }
-
+}
 // cesar("chat", 3) doit renvoyer "fkdw"
 // Astuce : utilise TA fonction decalerLettre !
 function cesar(texte, decalage) {
@@ -94,7 +115,37 @@ const CHIFFRES = "0123456789";
 
 function noteMotDePasse(mdp) {
   // 🎯 Ton code ici
-
+  if (MOTS_INTERDITS.includes(mdp.toLowerCase())) return 0;
+  let aMinuscule = false;
+  let aMajuscule = false;
+  let aChiffre   = false;
+  let aSymbole   = false;
+  let code       = 0;
+  for (const c of mdp){
+    if (MINUSCULES.includes(c)){
+      aMinuscule = true
+    } 
+    else if (MAJUSCULES.includes(c)){
+      code = code +1;
+      aMajuscule = true
+    }
+    else if (CHIFFRES.includes(c)){
+      code = code +1;
+      aChiffre = true
+    }
+    else {
+      code = code +1;
+      aSymbole = true
+    }
+  }
+  if (MINUSCULES =
+    if (mdp.length >=8){
+      code = code +1;
+    }
+    if (mdp.length >=12){
+      code = code +1;
+    }
+  return code 
 }
 
 

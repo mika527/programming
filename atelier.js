@@ -78,18 +78,24 @@ const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 // decalerLettre("a", 3) doit renvoyer "d"
 function decalerLettre(lettre, decalage) {
   // 🎯 Ton code ici
-let resultat = " ";
-ALPHABET.indexOf(lettre)
-for (const lettre of ALPHABET){
-resultat = (lettre + decalage + 26)%26
+let resultat = "";
+position = ALPHABET.indexOf(lettre);
+if (position === -1){
+  return lettre;
 }
-return resultat
+reponse = (position + decalage + 26) % 26;
+resultat = ALPHABET[reponse];
+return resultat;
 }
 // cesar("chat", 3) doit renvoyer "fkdw"
 // Astuce : utilise TA fonction decalerLettre !
 function cesar(texte, decalage) {
   // 🎯 Ton code ici
-
+  let resultat = "";
+  for (const lettre of texte){
+    resultat += decalerLettre(lettre, decalage);
+  }
+  return  resultat;
 }
 
 
@@ -165,9 +171,7 @@ function noteMotDePasse(mdp) {
 // ---------------------------------------------------------
 function domaine(url) {
   // 🎯 Ton code ici
-url.split("://")
-url.split("/")
-return url.split
+
 }
 
 function estLeVraiSite(url, vraiDomaine) {

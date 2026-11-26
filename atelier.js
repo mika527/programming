@@ -80,9 +80,10 @@ function decalerLettre(lettre, decalage) {
   // 🎯 Ton code ici
 let resultat = " ";
 ALPHABET.indexOf(lettre)
-for (const lettre of texte){
-resultat = (position + decalage + 26)%26
+for (const lettre of ALPHABET){
+resultat = (lettre + decalage + 26)%26
 }
+return resultat
 }
 // cesar("chat", 3) doit renvoyer "fkdw"
 // Astuce : utilise TA fonction decalerLettre !
@@ -126,28 +127,36 @@ function noteMotDePasse(mdp) {
       aMinuscule = true
     } 
     else if (MAJUSCULES.includes(c)){
-      code = code +1;
       aMajuscule = true
     }
     else if (CHIFFRES.includes(c)){
-      code = code +1;
       aChiffre = true
     }
     else {
-      code = code +1;
       aSymbole = true
     }
   }
-  if (MINUSCULES =
-    if (mdp.length >=8){
+  if (aMinuscule === true){
+    code = code +1;
+  }
+  if (aMajuscule === true){
+    code = code +1;
+  }
+   if (aChiffre === true){
+    code = code +1;
+  }
+  if (aSymbole === true){
+    code = code +1;
+  }
+  if (mdp.length >=8){
       code = code +1;
     }
     if (mdp.length >=12){
       code = code +1;
     }
   return code 
-}
 
+}
 
 // ---------------------------------------------------------
 // JOUR 4 BONUS : 🎣 Le détecteur de faux liens
@@ -156,7 +165,9 @@ function noteMotDePasse(mdp) {
 // ---------------------------------------------------------
 function domaine(url) {
   // 🎯 Ton code ici
-
+url.split("://")
+url.split("/")
+return url.split
 }
 
 function estLeVraiSite(url, vraiDomaine) {
